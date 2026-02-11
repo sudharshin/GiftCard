@@ -114,7 +114,7 @@ public class Main {
         System.out.print("Enter Card No: ");
         String card = sc.next();
 
-        for (Gift g : c.getGiftCards()) {
+        /*for (Gift g : c.getGiftCards()) {
             if (g.getCardNo().equals(card)) {
                 double customerBalance = c.getAmount();
                 double giftBalance = g.getAmount();
@@ -126,7 +126,19 @@ public class Main {
                 return;
             }
         }
-        System.out.println("Card Not Found!");
+        System.out.println("Card Not Found!");*/
+        HashMap<Integer, Gift> gifts = c.getGiftCards();
+        if(gifts.contains(card.parseInt())){
+            Gift g = gifts.get(card.parseInt())
+            double customerBalance = c.getAmount();
+            double giftBalance = g.getAmount();
+            c.setAmount(customerBalance + giftBalance);
+            .setAmount(0);
+            System.out.println("Gift Card Blocked! Amount moved to customer.");
+        }
+        else{
+            System.out.println("Card Not Found!");
+        }
     }
     // PURCHASE
 static void purchase() {
@@ -153,3 +165,4 @@ static void purchase() {
 }
 
 }
+
