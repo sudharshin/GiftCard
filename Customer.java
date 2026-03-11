@@ -5,7 +5,7 @@ class Customer {
     private String name;
     private String encryptedPassword;
     private double amount;
-    private ArrayList<Gift> giftCards = new ArrayList<>();
+    private HashMap<Integer,Gift> giftCards = new HashMap<>();
 
     Customer(int id, String name, String encryptedPassword, double amount) {
         this.id = id;
@@ -30,7 +30,7 @@ class Customer {
         this.amount = amount;
     }
 
-    public ArrayList<Gift> getGiftCards() {
+    public HashMap<Integer,Gift> getGiftCards() {
         return giftCards;
     }
 
@@ -43,3 +43,4 @@ class Customer {
         return res;
     }
 }
+
